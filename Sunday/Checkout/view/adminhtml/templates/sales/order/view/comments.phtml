@@ -1,0 +1,19 @@
+<?php
+/**
+ * @var \Magento\Backend\Block\Template $block
+ */
+
+$order = $block->getLayout()->getBlock('order_info')->getOrder();
+$commentsValue = $order->getData('comments');
+?>
+
+<?php if ($commentsValue): ?>
+    <div class="admin__page-section-item">
+        <div class="admin__page-section-item-title">
+            <span class="title"><?= $block->escapeHtml(__('Comments')) ?></span>
+        </div>
+        <div class="admin__page-section-item-content">
+            <?= nl2br($block->escapeHtml($commentsValue)) ?>
+        </div>
+    </div>
+<?php endif; ?>
