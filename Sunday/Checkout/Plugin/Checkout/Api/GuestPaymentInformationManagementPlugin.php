@@ -42,13 +42,17 @@ class GuestPaymentInformationManagementPlugin
     ) {
         $extensionAttributes = $paymentMethod->getExtensionAttributes();
 
-        $comments = $extensionAttributes ? $extensionAttributes->getComments() : null;
+        $comments = $paymentMethod->getExtensionAttributes()?->getComments();
 
         if (empty($comments)) {
             throw new CouldNotSaveException(
                 __('Could you please enter comments?')
             );
         }
+        //instead validator could be used
+        //$this->commentValidator->validate($comments);
+
+        //the whole quote handling could be taken outside of the plugin with service layer QuoteCommentService
 
         $quoteIdMask = $this->quoteIdMaskFactory->create()->load($cartId, 'masked_id');
         /** @var Quote $quote */
